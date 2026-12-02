@@ -54,11 +54,11 @@ router.post('/generate', protect, async (req, res)=>{
       }`;
       let response;
       const maxRetries = 2;
-const models = ['gemini-3.5-flash', 'gemini-3.8-flash'];
+const models = ['gemini-nano-banana-2.1', 'gemini-3.8-flash'];
 
 for (let attempt = 1; attempt <= maxRetries; attempt++) {
   try {
-    const currentModel = models[attempt - 1] || 'gemini-3.5-flash';
+    const currentModel = models[attempt - 1] || 'gemini-nano-banana-2.1';
     console.log(`Calling ${currentModel} (Attempt ${attempt}/${maxRetries})...`);
 
     response = await withTimeout(
